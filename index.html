@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Semana de la Dulzura 🌸</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #ffccd5 0%, #fbc4ab 50%, #ffb5a7 100%);
+            color: #4a4a4a;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            box-sizing: border-box;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            bottom: 0; left: 0; width: 100%; height: 20vh;
+            background: linear-gradient(to top, #f0a6ca 0%, transparent 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .contenido {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #9d0208;
+            font-size: 2.3em;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            margin-bottom: 5px;
+            margin-top: 20px;
+            font-family: 'Georgia', serif;
+        }
+
+        p.subtitle {
+            font-size: 1.1em;
+            color: #6a040f;
+            font-style: italic;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .grid-dulces {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            padding: 10px;
+        }
+
+        .baston-dulce {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #ffb5a7;
+            border-radius: 15px;
+            padding: 25px 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #d90429;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(157, 2, 8, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .baston-dulce:hover {
+            transform: translateY(-5px);
+            background-color: #ffffff;
+            box-shadow: 0 8px 20px rgba(217, 4, 41, 0.25);
+            border-color: #ff477e;
+        }
+
+        .lluvia-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .petalo {
+            position: absolute;
+            top: -20px;
+            font-size: 20px;
+            animation: caer 8s linear infinite;
+        }
+
+        @keyframes caer {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% {
+                transform: translateY(105vh) translateX(80px) rotate(450deg);
+                opacity: 0;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        .modal-content {
+            background-color: #fffafb;
+            border: 3px solid #ffccd5;
+            padding: 35px 25px;
+            border-radius: 25px;
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: entrada 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes entrada {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: #cca4a4;
+        }
+
+        .cerrar:hover { color: #9d0208; }
+
+        #modal-texto {
+            font-size: 1.15em;
+            line-height: 1.6;
+            color: #333;
+            margin-top: 15px;
+            white-space: pre-line;
+        }
+
+        .emoji-grande {
+            font-size: 3.5em;
+        }
+
+        .contador {
+            margin-top: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #d90429;
+            background: #ffe5ec;
+            padding: 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lluvia-bg" id="contenedor-lluvia"></div>
+
+    <div class="contenido">
+        <h1>🌸 Mi Dulce a la Distancia 🌸</h1>
+        <p class="subtitle">Porque ni los kilómetros pueden apagar lo que me haces sentir</p>
+
+        <div class="grid-dulces">
+            <div class="baston-dulce" onclick="verificarDia(1)">Día 1<br>🌸</div>
+            <div class="baston-dulce" onclick="verificarDia(2)">Día 2<br>🍬</div>
+            <div class="baston-dulce" onclick="verificarDia(3)">Día 3<br>🍡</div>
+            <div class="baston-dulce" onclick="verificarDia(4)">Día 4<br>🍫</div>
+            <div class="baston-dulce" onclick="verificarDia(5)">Día 5<br>🍿</div>
+            <div class="baston-dulce" onclick="verificarDia(6)">Día 6<br>🍰</div>
+            <div class="baston-dulce" onclick="verificarDia(7)">Día 7<br>💝</div>
+        </div>
+    </div>
+
+    <div id="miModal" class="modal">
+        <div class="modal-content">
+            <span class="cerrar" onclick="cerrarModal()">&times;</span>
+            <div id="modal-emoji" class="emoji-grande"></div>
+            <p id="modal-texto">Mensaje...</p>
+            <div id="modal-contador" class="contador" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const contenedor = document.getElementById('contenedor-lluvia');
+        const elementosFondo = ['🌸', '🌸', '💕', '💮', '💖'];
+        
+        for (let i = 0; i < 25; i++) {
+            const petalo = document.createElement('div');
+            petalo.classList.add('petalo');
+            petalo.innerText = elementosFondo[Math.floor(Math.random() * elementosFondo.length)];
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.animationDelay = Math.random() * 8 + 's';
+            petalo.style.fontSize = Math.random() * 12 + 14 + 'px';
+            petalo.style.animationDuration = Math.random() * 4 + 6 + 's';
+            contenedor.appendChild(petalo);
+        }
+
+        const sorpresas = {
+            1: {
+                emoji: "🌸",
+                texto: "¡Feliz inicio de la Semana de la Dulzura, mi amor!\n\nAunque hoy nos separen las horas de viaje y las pantallas, quiero que empieces este mes sabiendo que eres lo primero que pienso al despertar. No necesito tenerte cerca para saber que eres la persona más increíble, dulce y única que conozco. Gracias por hacerme tan feliz, incluso desde lejos. ¡Este es un vale oficial por el beso más largo del mundo en cuanto te vea!"
+            },
+            2: {
+                emoji: "🍬",
+                texto: "Día 2: Un dulce para la personita más linda.\n\nA veces me quedo mirando tus mensajes y sonrío solo. Me encanta cómo eres, cómo me cuidas y la forma tan tuya de hacerme sentir amado a pesar de la distancia. Eres una combinación perfecta de ternura y alegría. Te extraño muchísimo hoy."
+            },
+            3: {
+                emoji: "🍡",
+                texto: "Día 3: Un recuerdo dulce que llevo conmigo.\n\nHoy me acordé de nuestras charlas eternas, de tus risas y de lo rápido que pasa el tiempo cuando hablamos. Estar lejos es difícil, pero encontrarte en mi vida hace que cada kilómetro valga totalmente la pena. No hay nadie en el mundo que se te compare, eres única."
+            },
+            4: {
+                emoji: "🍫",
+                texto: "Día 4: ¡Mitad de semana!\n\nSi pudiera, cruzaría el mapa volando solo para llevarte tus chocolates favoritos y darte un abrazo de esos que detienen el tiempo. Como todavía no puedo hacerlo en persona, te mando este chocolate virtual con un mensaje: Me encantas de una manera que ni te imaginas."
+            },
+            5: {
+                emoji: "🍿",
+                texto: "Día 5: Vale especial por una cita virtual (o real muy pronto).\n\nQuiero que hoy te mimes mucho, que recuerdes lo valiosa e importante que eres. Tu sonrisa ilumina mis días más grises a la distancia. Guardame este vale para cuando nos veamos: Noche entera de pelis, tu comida favorita y yo abrazándote fuerte."
+            },
+            6: {
+                emoji: "🍰",
+                texto: "Día 6: Llegó el fin de semana...\n\nY lo único que desearía es estar compartiendo un mate cocido o una hamburguesa contigo mirándote a los ojos. Me haces mucha falta, pero me llena el corazón saber que compartimos el mismo cielo y que cada día que pasa es un día menos para estar cerca tuyo."
+            },
+            7: {
+                emoji: "💝",
+                texto: "Día 7: El dulce más grande de todos.\n\nLlegamos al final de la semana, pero mi amor por ti no tiene fecha de vencimiento. La distancia solo me ha demostrado una cosa: que incluso estando a kilometros puedo sentirte tan cerca mio con cada mirada. Eres mi persona favorita, mi refugio y mi mayor alegría. Te quiero con todo mi corazón."
+            }
+        };
+
+        let intervaloContador;
+
+        function verificarDia(diaTarget) {
+            clearInterval(intervaloContador);
+            document.getElementById("modal-contador").style.display = "none";
+
+            const ahora = new Date();
+            const fechaDesbloqueo = new Date(2026, 6, diaTarget, 0, 0, 0); 
+
+            if (ahora >= fechaDesbloqueo) {
+                mostrarModal(sorpresas[diaTarget].emoji, sorpresas[diaTarget].texto);
+            } else {
+                mostrarModal("🔒", "¡Epa! No te adelantes... Este dulce se está preparando con mucho amor. Falta exactamente:");
+                document.getElementById("modal-contador").style.display = "inline-block";
+                
+                actualizarContador(fechaDesbloqueo);
+                intervaloContador = setInterval(() => actualizarContador(fechaDesbloqueo), 1000);
+            }
+        }
+
+        function actualizarContador(fechaTarget) {
+            const ahora = new Date().getTime();
+            const distancia = fechaTarget.getTime() - ahora;
+
+            if (distancia < 0) {
+                clearInterval(intervaloContador);
+                document.getElementById("modal-contador").innerText = "¡Ya disponible! Recarga la página. ✨";
+                return;
+            }
+
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            const diasFaltantes = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            let textoTiempo = "";
+            if (diasFaltantes > 0) {
+                textoTiempo += diasFaltantes + "d ";
+            }
+            
+            textoTiempo += horas.toString().padStart(2, '0') + "h " + 
+                           minutes.toString().padStart(2, '0') + "m " + 
+                           segundos.toString().padStart(2, '0') + "s";
+
+            document.getElementById("modal-contador").innerText = textoTiempo;
+        }
+
+        function mostrarModal(emoji, texto) {
+            document.getElementById("modal-emoji").innerText = emoji;
+            document.getElementById("modal-texto").innerText = texto;
+            document.getElementById("miModal").style.display = "flex";
+        }
+
+        function cerrarModal() {
+            clearInterval(intervaloContador);
+            document.getElementById("miModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById("miModal");
+            if (event.target == modal) {
+                cerrarModal();
+            }
+        }
+    </script>
+</body>
+</html>
