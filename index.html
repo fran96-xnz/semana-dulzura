@@ -272,7 +272,7 @@
             const ahora = new Date();
             const fechaDesbloqueo = new Date(2026, 6, diaTarget, 0, 0, 0); 
 
-            if (true) {
+           if (ahora >= fechaDesbloqueo) {
                 mostrarModal(sorpresas[diaTarget].emoji, sorpresas[diaTarget].texto);
             } else {
                 mostrarModal("🔒", "¡Epa! No te adelantes... Este dulce se está preparando con mucho amor. Falta exactamente:");
